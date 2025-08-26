@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Har Ghar Pathshala - Education & Online Course With Community</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="shortcut icon" href="/assets/logo-favicon.png" type="image/x-icon" >
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        @keyframes neon-glow {
+            0%, 100% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff00de, 0 0 20px #ff00de; }
+            50% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff00de, 0 0 40px #ff00de; }
+        }
+        .neo-btn {
+            background: white;
+            border: 3px solid black;
+            box-shadow: 8px 8px 0 black;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .neo-btn:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0 black;
+        }
+        .neo-btn:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0 0 0 black;
+        }
+        .neo-card {
+            background: white;
+            border: 3px solid black;
+            box-shadow: 8px 8px 0 black;
+            transition: all 0.3s ease;
+        }
+        .neo-card:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0 black;
+            animation: shake 0.5s ease;
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        .neon-text {
+            animation: neon-glow 2s ease-in-out infinite alternate;
+        }
+        .neo-input {
+            border: 3px solid black;
+            box-shadow: 4px 4px 0 black;
+            transition: all 0.2s ease;
+        }
+        .neo-input:focus {
+            outline: none;
+            box-shadow: 2px 2px 0 black;
+            transform: translate(2px, 2px);
+        }
+        .staggered-anim > * {
+            opacity: 1;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive grid for cards: 3 on desktop, 2 on tablet, 1 on mobile */
+        .responsive-card-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 2rem;
+        }
+        @media (min-width: 640px) {
+            .responsive-card-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1024px) {
+            .responsive-card-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+        /* Responsive image utility */
+        .img-responsive {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            max-width: 100%;
+        }
+        /* Section padding and font scaling */
+        .section-padding {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+        @media (max-width: 640px) {
+            .section-padding {
+                padding-top: 1.5rem;
+                padding-bottom: 1.5rem;
+            }
+            h1, .text-5xl, .text-6xl, .text-7xl { font-size: 2rem !important; line-height: 2.5rem !important; }
+            h2, .text-4xl, .text-3xl { font-size: 1.4rem !important; line-height: 2rem !important; }
+            .neo-card { padding: 1rem !important; }
+        }
+        /* Responsive footer grid */
+        @media (max-width: 1024px) {
+            footer .grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            footer .grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+    <!-- Header/Navbar -->
+    <header class="sticky top-0 z-50 bg-white border-b-4 border-black">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- <img src="https://padhobharat.com/_next/static/media/Logo.761846ac.png" alt="PadhoBharat Logo" class="h-12"> -->
+                 <a href="index.html"><img src="/assets/logo.png"  alt="Har Ghar Pathshala Logo"  class="h-12 w-48 object-cover mx-auto"></a>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" id="nav-home" class="font-bold text-black px-3 py-1 neo-btn">Home</a>
+                <a href="#courses" id="nav-courses" class="font-bold text-black px-3 py-1 neo-btn">Courses</a>
+                <a href="#whatwedo" id="nav-whatwedo" class="font-bold text-black px-3 py-1 neo-btn">What We Do</a>
+                <a href="#testimonials" id="nav-testimonials" class="font-bold text-black px-3 py-1 neo-btn">Testimonials</a>
+                <a href="#faqs" id="nav-faqs" class="font-bold text-black px-3 py-1 neo-btn">FAQs</a>
+                <a href="#about" id="nav-about" class="font-bold text-black px-3 py-1 neo-btn">About</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="login.html" class="hidden md:block font-bold text-black px-3 py-1 neo-btn" id="nav-login">Login</a>
+                <a href="signup.html" class="font-bold text-white px-4 py-2 neo-btn" style="background: #ff00de;" id="nav-signup">Sign Up</a>
+                <button class="md:hidden text-black neo-btn px-3 py-1">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Navbar -->
+        <nav class="md:hidden fixed top-20 left-0 w-full bg-white border-t-2 border-black shadow-lg flex-col space-y-2 px-6 py-6 z-50 hidden transition-all duration-300" id="mobile-navbar">
+            <a href="#home" id="mnav-home" class="block font-bold text-black px-3 py-2 neo-btn mb-1">Home</a>
+            <a href="#courses" id="mnav-courses" class="block font-bold text-black px-3 py-2 neo-btn mb-1">Courses</a>
+            <a href="#whatwedo" id="mnav-whatwedo" class="block font-bold text-black px-3 py-2 neo-btn mb-1">What We Do</a>
+            <a href="#testimonials" id="mnav-testimonials" class="block font-bold text-black px-3 py-2 neo-btn mb-1">Testimonials</a>
+            <a href="#faqs" id="mnav-faqs" class="block font-bold text-black px-3 py-2 neo-btn mb-1">FAQs</a>
+            <a href="#about" id="mnav-about" class="block font-bold text-black px-3 py-2 neo-btn mb-1">About</a>
+            <a href="login.html" id="mnav-login" class="block font-bold text-black px-3 py-2 neo-btn mb-1">Login</a>
+            <a href="signup.html" id="mnav-signup" class="block font-bold text-white px-3 py-2 neo-btn" style="background: #ff00de;">Sign Up</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Stats -->
+    <section id="home" class="relative overflow-hidden py-20 md:py-28 bg-white border-b-4 border-black">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12 staggered-anim">
+                <div class="lg:w-1/2" style="animation-delay: 0.1s;">
+                    <div class="mb-6">
+                        <span class="inline-block px-4 py-2 neo-btn bg-black text-white">Empowering Learners Worldwide</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                        Transform Your <span class="neon-text">Learning</span> Journey
+                    </h1>
+                    <p class="text-xl mb-8 max-w-2xl">Join India's fastest growing learning community with interactive courses, expert instructors, and peer support.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="neo-btn px-8 py-4 font-bold text-black">
+                            Explore Courses
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#" class="neo-btn px-8 py-4 font-bold" style="background: #ff00de; color: white;">
+                            Join Community
+                        </a>
+                    </div>
+                    <div class="mt-12 flex items-center space-x-6">
+                        <div class="flex -space-x-2">
+                            <img class="w-12 h-12 rounded-full border-4 border-black" src="https://randomuser.me/api/portraits/women/12.jpg" alt="Student">
+                            <img class="w-12 h-12 rounded-full border-4 border-black" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student">
+                            <img class="w-12 h-12 rounded-full border-4 border-black" src="https://randomuser.me/api/portraits/women/45.jpg" alt="Student">
+                        </div>
+                        <div>
+                            <div class="font-bold">50,000+ Happy Students</div>
+                            <div class="text-sm">Trusted by learners across India</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative" style="animation-delay: 0.3s;">
+                    <div class="relative floating">
+                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Students learning" class="border-4 border-black w-full max-w-lg mx-auto">
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 border-4 border-black w-48">
+                            <div class="text-3xl font-bold mb-1">98%</div>
+                            <div class="text-sm font-medium">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become an Instructor Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 relative">
+                    <img src="https://padhobharat.com/_next/static/media/instructor.5b4382a9.png" alt="Instructor" class="rounded-lg shadow-xl w-full max-w-md mx-auto">
+                    <img src="https://padhobharat.com/_next/static/media/instructor-element-dollar.5621bafd.png" alt="Dollar" class="absolute -left-10 -top-10 w-20 h-20 floating">
+                    <img src="https://padhobharat.com/_next/static/media/instructor-element-arrow.dcb15d80.png" alt="Arrow" class="absolute -right-10 bottom-10 w-16 h-16 floating">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-6">Become an instructor today</h2>
+                    <p class="text-lg text-gray-600 mb-8">Instructors from around the world teach millions of students on Har Ghar Pathshala. We provide the tools and skills to teach what you love.</p>
+                    <a href="signup.html" class="bg-indigo-600 text-white px-6 py-3 rounded-md font-medium hover:bg-indigo-700 transition inline-block">Start Teaching Today</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white border-b-4 border-black section-padding">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10 staggered-anim">
+                <h2 class="text-4xl font-bold mb-4" style="animation-delay: 0.1s;">Build better growth skills, faster</h2>
+                <p class="text-xl max-w-2xl mx-auto" style="animation-delay: 0.2s;">Explore new skills, deepen existing passions, and get lost in creativity. What you find just might surprise and inspire you.</p>
+            </div>
+            
+            <div class="responsive-card-grid staggered-anim">
+                <div class="neo-card p-8" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-black text-white flex items-center justify-center mb-6 border-4 border-black">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Learn the latest skills</h3>
+                    <p>Quality education shouldn't break the bank. We offer competitive pricing and payment options.</p>
+                </div>
+                
+                <div class="neo-card p-8" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-black text-white flex items-center justify-center mb-6 border-4 border-black">
+                        <i class="fas fa-briefcase text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Get ready for a career</h3>
+                    <p>Engage in dynamic and interactive learning experiences. Our courses are designed for real-world success.</p>
+                </div>
+                
+                <div class="neo-card p-8" style="animation-delay: 0.5s;">
+                    <div class="w-16 h-16 bg-black text-white flex items-center justify-center mb-6 border-4 border-black">
+                        <i class="fas fa-certificate text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Earn a Certificate</h3>
+                    <p>Join a vibrant and supportive learning community. Connect with fellow learners and grow together.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- What We Do Page -->
+    <section id="whatwedo" class="py-16 bg-white border-b-4 border-black section-padding">
+        <div class="container mx-auto px-4 staggered-anim">
+            <div class="text-center mb-16" style="animation-delay: 0.1s;">
+                <h2 class="text-4xl font-bold mb-4">What We Do</h2>
+                <p class="text-xl max-w-2xl mx-auto">Transforming education through innovative solutions</p>
+            </div>
+            
+            <div class="responsive-card-grid">
+                <div class="neo-card p-8" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-black text-white flex items-center justify-center mb-6 border-4 border-black">
+                        <i class="fas fa-laptop-code text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Interactive Learning</h3>
+                    <p>Our platform offers engaging, interactive courses that make learning fun and effective.</p>
+                </div>
+                
+                <div class="neo-card p-8" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-black text-white flex items-center justify-center mb-6 border-4 border-black">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Community Support</h3>
+                    <p>Join a thriving community of learners and experts to get help and share knowledge.</p>
+                </div>
+                
+                <div class="neo-card p-8" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-black text-white flex items-center justify-center mb-6 border-4 border-black">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Career Growth</h3>
+                    <p>Our career-focused courses help you gain skills that employers actually want.</p>
+                </div>
+                
+                <div class="neo-card p-8" style="animation-delay: 0.5s;">
+                    <div class="w-16 h-16 bg-black text-white flex items-center justify-center mb-6 border-4 border-black">
+                        <i class="fas fa-certificate text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Certification</h3>
+                    <p>Earn recognized certificates to validate your skills and boost your resume.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Page -->
+    <section id="testimonials" class="py-16 bg-white border-b-4 border-black section-padding">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-10 sm:mb-16">
+      <h2 class="text-4xl font-bold mb-4">What Our Students Say</h2>
+      <p class="text-xl max-w-2xl mx-auto">Real stories from our learning community</p>
+    </div>
+    <!-- Carousel Wrapper -->
+    <div class="relative overflow-x-hidden" id="testimonial-carousel-wrapper">
+      <div id="testimonial-carousel-track" class="flex transition-transform duration-700 ease-in-out will-change-transform">
+        <!-- Slides will be injected by JS -->
+      </div>
+      <!-- Left/Right Arrows -->
+      <button id="testimonial-carousel-prev" aria-label="Previous testimonials" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white border border-black rounded-full shadow-lg w-10 h-10 flex items-center justify-center z-10 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 hidden sm:flex">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button id="testimonial-carousel-next" aria-label="Next testimonials" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white border border-black rounded-full shadow-lg w-10 h-10 flex items-center justify-center z-10 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 hidden sm:flex">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <!-- Dots -->
+      <div id="testimonial-carousel-dots" class="flex justify-center mt-8 gap-2"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Testimonial Data
+const testimonials = [
+  {
+    img: "https://randomuser.me/api/portraits/women/32.jpg",
+    name: "Priya Sharma",
+    role: "Software Engineer",
+    text: "The courses helped me transition into a new career. The community support was invaluable!"
+  },
+  {
+    img: "https://randomuser.me/api/portraits/men/45.jpg",
+    name: "Rahul Patel",
+    role: "Full Stack Developer",
+    text: "I doubled my salary after completing the Full Stack Development course. Highly recommended!"
+  },
+  {
+    img: "https://randomuser.me/api/portraits/women/68.jpg",
+    name: "Ananya Gupta",
+    role: "Marketing Specialist",
+    text: "The instructors are top-notch and the course material is very practical. Worth every penny!"
+  },
+  {
+    img: "https://randomuser.me/api/portraits/men/46.jpg",
+    name: "Amit Singh",
+    role: "Data Analyst",
+    text: "Loved the hands-on projects and the vibrant student community."
+  },
+  {
+    img: "https://randomuser.me/api/portraits/women/69.jpg",
+    name: "Sneha Reddy",
+    role: "UI/UX Designer",
+    text: "The platform is super easy to use and the support team is fantastic!"
+  }
+];
+
+// Responsive settings
+function getSlidesPerView() {
+  if (window.innerWidth < 640) return 1;
+  if (window.innerWidth < 1024) return 2;
+  return 3;
+}
+
+// Carousel State
+let currentSlide = 0;
+let slidesPerView = getSlidesPerView();
+let autoPlayInterval = null;
+let isPaused = false;
+
+// DOM Elements
+const track = document.getElementById('testimonial-carousel-track');
+const dots = document.getElementById('testimonial-carousel-dots');
+const prevBtn = document.getElementById('testimonial-carousel-prev');
+const nextBtn = document.getElementById('testimonial-carousel-next');
+const wrapper = document.getElementById('testimonial-carousel-wrapper');
+
+// Generate Slides
+function renderSlides() {
+  slidesPerView = getSlidesPerView();
+  // For infinite loop, clone slides at start/end
+  const slides = [];
+  const total = testimonials.length;
+  // Clone last N slides to the front
+  for (let i = total - slidesPerView; i < total; i++) {
+    slides.push(createSlide(testimonials[i % total]));
+  }
+  // Original slides
+  testimonials.forEach(t => slides.push(createSlide(t)));
+  // Clone first N slides to the end
+  for (let i = 0; i < slidesPerView; i++) {
+    slides.push(createSlide(testimonials[i % total]));
+  }
+  track.innerHTML = '';
+  slides.forEach(slide => track.appendChild(slide));
+  // Set track width and slide width
+  track.style.width = `${(slides.length / slidesPerView) * 100}%`;
+  Array.from(track.children).forEach(slide => {
+    slide.style.width = `${100 / (slides.length)}%`;
+    slide.setAttribute('aria-hidden', 'true');
+  });
+  // Set initial position
+  track.style.transform = `translateX(-${100 * slidesPerView / slides.length}%)`;
+  // Dots
+  renderDots();
+}
+
+// Create a single slide
+function createSlide(t) {
+  const div = document.createElement('div');
+  div.className = "p-4 flex justify-center items-center";
+  div.innerHTML = `
+    <div class="neo-card rounded-xl shadow-lg p-6 flex flex-col items-center text-center max-w-md w-full h-full">
+      <img src="${t.img}" alt="${t.name}" class="w-16 h-16 rounded-full border-2 border-black mb-4 object-cover">
+      <h4 class="font-bold text-lg mb-1">${t.name}</h4>
+      <div class="text-indigo-600 text-sm mb-2">${t.role}</div>
+      <p class="text-gray-700 text-base mb-2">"${t.text}"</p>
+    </div>
+  `;
+  return div;
+}
+
+// Dots
+function renderDots() {
+  dots.innerHTML = '';
+  const total = testimonials.length;
+  const pages = Math.ceil(total / slidesPerView);
+  for (let i = 0; i < pages; i++) {
+    const dot = document.createElement('button');
+    dot.className = "w-3 h-3 rounded-full bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+    dot.setAttribute('aria-label', `Go to testimonials page ${i + 1}`);
+    dot.setAttribute('tabindex', '0');
+    if (i === currentSlide) dot.classList.add('bg-indigo-500');
+    dot.addEventListener('click', () => goToSlide(i));
+    dots.appendChild(dot);
+  }
+}
+
+// Slide to index
+function goToSlide(idx, animate = true) {
+  slidesPerView = getSlidesPerView();
+  const total = testimonials.length;
+  const slidesCount = total + 2 * slidesPerView;
+  currentSlide = idx;
+  // Animate
+  if (!animate) track.style.transition = 'none';
+  else track.style.transition = 'transform 0.7s cubic-bezier(.4,0,.2,1)';
+  track.style.transform = `translateX(-${100 * (idx + slidesPerView) / slidesCount}%)`;
+  // Update dots
+  renderDots();
+}
+
+// Next/Prev
+function nextSlide() {
+  slidesPerView = getSlidesPerView();
+  const total = testimonials.length;
+  const pages = Math.ceil(total / slidesPerView);
+  if (currentSlide < pages - 1) {
+    goToSlide(currentSlide + 1);
+  } else {
+    // Loop to start
+    goToSlide(currentSlide + 1);
+    setTimeout(() => {
+      goToSlide(0, false);
+    }, 700);
+  }
+}
+function prevSlide() {
+  slidesPerView = getSlidesPerView();
+  const total = testimonials.length;
+  const pages = Math.ceil(total / slidesPerView);
+  if (currentSlide > 0) {
+    goToSlide(currentSlide - 1);
+  } else {
+    // Loop to end
+    goToSlide(-1);
+    setTimeout(() => {
+      goToSlide(pages - 1, false);
+    }, 700);
+  }
+}
+
+// Auto-play
+function startAutoPlay() {
+  if (autoPlayInterval) clearInterval(autoPlayInterval);
+  autoPlayInterval = setInterval(() => {
+    if (!isPaused) nextSlide();
+  }, 3500);
+}
+function pauseAutoPlay() { isPaused = true; }
+function resumeAutoPlay() { isPaused = false; }
+
+// Pause on hover/tap
+wrapper.addEventListener('mouseenter', pauseAutoPlay);
+wrapper.addEventListener('mouseleave', resumeAutoPlay);
+wrapper.addEventListener('touchstart', pauseAutoPlay, {passive:true});
+wrapper.addEventListener('touchend', resumeAutoPlay, {passive:true});
+
+// Keyboard navigation
+wrapper.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowLeft') { prevSlide(); }
+  if (e.key === 'ArrowRight') { nextSlide(); }
+});
+
+// Arrows
+if (prevBtn && nextBtn) {
+  prevBtn.addEventListener('click', prevSlide);
+  nextBtn.addEventListener('click', nextSlide);
+}
+
+// Responsive: re-render on resize
+window.addEventListener('resize', () => {
+  const oldSlidesPerView = slidesPerView;
+  slidesPerView = getSlidesPerView();
+  if (oldSlidesPerView !== slidesPerView) {
+    renderSlides();
+    goToSlide(0, false);
+  }
+});
+
+// Init
+renderSlides();
+goToSlide(0, false);
+startAutoPlay();
+</script>
+
+    <!-- Tutors/Instructors Page -->
+    <section class="py-16 bg-white border-b-4 border-black section-padding">
+        <div class="container mx-auto px-4 staggered-anim">
+            <div class="text-center mb-16" style="animation-delay: 0.1s;">
+                <h2 class="text-4xl font-bold mb-4">Meet Our Expert Instructors</h2>
+                <p class="text-xl max-w-2xl mx-auto">Learn from industry professionals with real-world experience</p>
+            </div>
+            
+            <div class="responsive-card-grid">
+                <div class="neo-card p-6 text-center" style="animation-delay: 0.2s;">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Instructor" class="w-32 h-32 rounded-full border-4 border-black mx-auto mb-4">
+                    <h3 class="text-2xl font-bold mb-2">Dr. Priya Sharma</h3>
+                    <p class="text-gray-600 mb-3">Data Science Expert</p>
+                    <div class="flex justify-center mb-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="text-black ml-2">4.8</span>
+                    </div>
+                    <p class="mb-4">10+ years experience at Google and Microsoft. Specializes in Machine Learning and AI.</p>
+                    <button class="neo-btn px-6 py-2 font-bold" style="background: #ff00de; color: white;">View Profile</button>
+                </div>
+                
+                <div class="neo-card p-6 text-center" style="animation-delay: 0.3s;">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Instructor" class="w-32 h-32 rounded-full border-4 border-black mx-auto mb-4">
+                    <h3 class="text-2xl font-bold mb-2">Rahul Verma</h3>
+                    <p class="text-gray-600 mb-3">Full Stack Developer</p>
+                    <div class="flex justify-center mb-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="text-black ml-2">5.0</span>
+                    </div>
+                    <p class="mb-4">Former CTO at a unicorn startup. Teaches React, Node.js, and cloud architecture.</p>
+                    <button class="neo-btn px-6 py-2 font-bold" style="background: #ff00de; color: white;">View Profile</button>
+                </div>
+                
+                <div class="neo-card p-6 text-center" style="animation-delay: 0.4s;">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Instructor" class="w-32 h-32 rounded-full border-4 border-black mx-auto mb-4">
+                    <h3 class="text-2xl font-bold mb-2">Ananya Patel</h3>
+                    <p class="text-gray-600 mb-3">Digital Marketing</p>
+                    <div class="flex justify-center mb-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="text-black ml-2">5.0</span>
+                    </div>
+                    <p class="mb-4">Helped grow 50+ brands online. Expert in SEO, social media, and growth hacking.</p>
+                    <button class="neo-btn px-6 py-2 font-bold" style="background: #ff00de; color: white;">View Profile</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Marketplace -->
+    <section id="courses" class="py-16 bg-white border-b-4 border-black section-padding">
+        <div class="container mx-auto px-4 staggered-anim">
+            <div class="text-center mb-16" style="animation-delay: 0.1s;">
+                <h2 class="text-4xl font-bold mb-4">Browse Our Courses</h2>
+                <p class="text-xl max-w-2xl mx-auto">Find the perfect course to advance your career</p>
+            </div>
+            
+            <div class="mb-8 flex flex-wrap gap-4 justify-center" style="animation-delay: 0.2s;">
+                <button class="neo-btn px-4 py-2 font-bold">All Categories</button>
+                <button class="neo-btn px-4 py-2">Technology</button>
+                <button class="neo-btn px-4 py-2">Business</button>
+                <button class="neo-btn px-4 py-2">Design</button>
+                <button class="neo-btn px-4 py-2">Marketing</button>
+            </div>
+            
+            <div class="responsive-card-grid">
+                <div class="neo-card overflow-hidden" style="animation-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Web Development" class="w-full h-48 object-cover img-responsive">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Full Stack Web Development</h3>
+                            <span class="bg-black text-white px-2 py-1 text-sm">₹4,999</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Master HTML, CSS, JavaScript, React, Node.js and MongoDB</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="text-black ml-1">4.9 (1.2k)</span>
+                            </div>
+                            <button class="neo-btn px-4 py-2 font-bold" style="background: #ff00de; color: white;">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="neo-card overflow-hidden" style="animation-delay: 0.4s;">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Data Science" class="w-full h-48 object-cover img-responsive">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Data Science Bootcamp</h3>
+                            <span class="bg-black text-white px-2 py-1 text-sm">₹6,999</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Python, Pandas, NumPy, Matplotlib, Scikit-learn, TensorFlow</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="text-black ml-1">4.8 (890)</span>
+                            </div>
+                            <button class="neo-btn px-4 py-2 font-bold" style="background: #ff00de; color: white;">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="neo-card overflow-hidden" style="animation-delay: 0.5s;">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Digital Marketing" class="w-full h-48 object-cover img-responsive">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Digital Marketing Mastery</h3>
+                            <span class="bg-black text-white px-2 py-1 text-sm">₹3,999</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">SEO, Social Media, Google Ads, Email Marketing & Analytics</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="text-black ml-1">4.7 (1.5k)</span>
+                            </div>
+                            <button class="neo-btn px-4 py-2 font-bold" style="background: #ff00de; color: white;">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Page -->
+    <!-- <section class="py-16 bg-white border-b-4 border-black">
+        <div class="container mx-auto px-4 staggered-anim">
+            <div class="text-center mb-16" style="animation-delay: 0.1s;">
+                <h2 class="text-4xl font-bold mb-4">Secure Payment</h2>
+                <p class="text-xl max-w-2xl mx-auto">Complete your purchase with our safe payment gateway</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto neo-card p-8" style="animation-delay: 0.2s;">
+                <div class="flex justify-between mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold">Full Stack Web Development</h3>
+                        <p class="text-gray-600">12-week intensive course</p>
+                    </div>
+                    <div class="text-2xl font-bold">₹4,999</div>
+                </div>
+                
+                <div class="mb-8">
+                    <h4 class="font-bold mb-4">Payment Method</h4>
+                    <div class="grid grid-cols-4 gap-4 mb-4">
+                        <button class="neo-card p-3 flex items-center justify-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa" class="h-6">
+                        </button>
+                        <button class="neo-card p-3 flex items-center justify-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" class="h-6">
+                        </button>
+                        <button class="neo-card p-3 flex items-center justify-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Paytm_Logo_Fin.svg/1200px-Paytm_Logo_Fin.svg.png" alt="Paytm" class="h-6">
+                        </button>
+                        <button class="neo-card p-3 flex items-center justify-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/PhonePe_Logo.svg/1200px-PhonePe_Logo.svg.png" alt="PhonePe" class="h-6">
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block font-medium mb-2">Card Number</label>
+                            <input type="text" placeholder="1234 5678 9012 3456" class="w-full px-4 py-3 neo-input">
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-medium mb-2">Expiry Date</label>
+                                <input type="text" placeholder="MM/YY" class="w-full px-4 py-3 neo-input">
+                            </div>
+                            <div>
+                                <label class="block font-medium mb-2">CVV</label>
+                                <input type="text" placeholder="123" class="w-full px-4 py-3 neo-input">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-2">Cardholder Name</label>
+                            <input type="text" placeholder="John Doe" class="w-full px-4 py-3 neo-input">
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="w-full neo-btn py-4 font-bold text-xl" style="background: #ff00de; color: white;">
+                    Pay ₹4,999
+                </button>
+                
+                <div class="mt-6 flex items-center justify-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa" class="h-6 mx-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" class="h-6 mx-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/RuPay.svg/1200px-RuPay.svg.png" alt="RuPay" class="h-6 mx-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/UPI-Logo-vector.svg/1200px-UPI-Logo-vector.svg.png" alt="UPI" class="h-6 mx-2">
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Pricing Section: Place this before the Newsletter Section in your index.html -->
+<section class="relative py-20 bg-white border-b-4 border-black section-padding overflow-hidden">
+  <!-- Animated Gradient Waves Background -->
+  <div class="absolute inset-0 pointer-events-none z-0">
+    <svg class="absolute top-0 left-0 w-full h-40 opacity-40" viewBox="0 0 1440 240" fill="none">
+      <path fill="url(#wave1)" d="M0,160L80,154.7C160,149,320,139,480,117.3C640,96,800,64,960,80C1120,96,1280,160,1360,192L1440,224L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path>
+      <defs>
+        <linearGradient id="wave1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6a82fb"/>
+          <stop offset="60%" stop-color="#f7971e"/>
+          <stop offset="100%" stop-color="#43e97b"/>
+        </linearGradient>
+      </defs>
+    </svg>
+ 
+  </div>
+  <div class="container mx-auto px-4 relative z-10">
+    <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 text-center drop-shadow-lg">Our Pricing Plans</h2>
+    <p class="text-lg text-gray-700 mb-10 text-center max-w-2xl mx-auto">Flexible pricing for every learner. Unlock premium features, certificates, and community support with our plans.</p>
+    <!-- Toggle Switch -->
+    <div class="flex justify-center mb-10">
+      <div class="toggle-switch flex items-center bg-gray-100 border-2 border-black rounded-full px-1 py-1 shadow" style="width: 140px;">
+        <span id="toggle-monthly" class="flex-1 text-center py-1 px-2 rounded-full font-semibold cursor-pointer bg-white text-black transition-all active">Monthly</span>
+        <span id="toggle-yearly" class="flex-1 text-center py-1 px-2 rounded-full font-semibold cursor-pointer text-black transition-all">Yearly</span>
+      </div>
+    </div>
+    <!-- Pricing Cards Grid -->
+    <div class="grid responsive-card-grid gap-8">
+      <!-- Basic Plan -->
+      <div class="neo-card p-8 flex flex-col items-center text-center transition-transform duration-200 hover:scale-105">
+        <h3 class="text-2xl font-bold mb-2">Basic</h3>
+        <div class="text-4xl font-extrabold mb-2">
+          <span class="price" data-month="₹4,999" data-year="₹13,000">4,999</span>
+          <span class="text-lg font-medium text-gray-500 price-period">/mo</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Up to 20 student leads</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Standard profile visibility</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Email support</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times text-red-400 mr-2"></i>
+                            <span>Priority listing</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times text-red-400 mr-2"></i>
+                            <span>Dedicated manager</span>
+                        </li>
+                    </ul>
+        <button class="neo-btn px-6 py-2 font-bold" style="background: #ff00de; color: white;">Subscribe Now</button>
+      </div>
+      <!-- Standard Plan (Most Popular) -->
+      <div class="neo-card p-8 flex flex-col items-center text-center transition-transform duration-200 hover:scale-105 border-4 border-[#43e97b] shadow-[0_0_32px_4px_#43e97b88,8px_8px_0_#000] relative most-popular">
+        <div class="badge-popular absolute -top-6 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#43e97b] to-[#38f9d7] text-white font-bold px-5 py-1 rounded-full border-2 border-white shadow" style="animation: glow 1.5s infinite alternate;">Most Popular</div>
+        <h3 class="text-2xl font-bold mb-2">Standard</h3>
+        <div class="text-4xl font-extrabold mb-2">
+          <span class="price" data-month="₹6,999" data-year="₹18,000">₹6,999</span>
+          <span class="text-lg font-medium text-gray-500 price-period">/mo</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Up to 50 student leads</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Enhanced profile visibility</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Priority email & chat support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Priority listing in searches</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times text-red-400 mr-2"></i>
+                            <span>Dedicated manager</span>
+                        </li>
+                    </ul>
+        <button class="neo-btn px-6 py-2 font-bold" style="background: #ff00de; color: white; box-shadow:0 0 24px 2px #43e97bcc, 4px 4px 0 #000;">Subscribe Now</button>
+      </div>
+      <!-- Premium Plan -->
+      <div class="neo-card p-8 flex flex-col items-center text-center transition-transform duration-200 hover:scale-105">
+        <h3 class="text-2xl font-bold mb-2">Premium</h3>
+        <div class="text-4xl font-extrabold mb-2">
+          <span class="price" data-month="₹9,999" data-year="₹25,000">₹9,999</span>
+          <span class="text-lg font-medium text-gray-500 price-period">/mo</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Unlimited student leads</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Top profile visibility</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>24/7 priority support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Featured in all searches</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Dedicated account manager</span>
+                        </li>
+                    </ul>
+        <button class="neo-btn px-6 py-2 font-bold" style="background: #ff00de; color: white;">Subscribe Now</button>
+      </div>
+    </div>
+    <p class="text-sm text-gray-600 mt-10 text-center">All plans include 24/7 support and a 7-day money-back guarantee.</p>
+  </div>
+  <style>
+    /* Extra for Pricing Section */
+    .toggle-switch span.active {
+      background: linear-gradient(90deg, #6a82fb 0%, #43e97b 100%);
+      color: #fff;
+    }
+    @keyframes glow {
+      0% { box-shadow: 0 0 8px #43e97b88; }
+      100% { box-shadow: 0 0 24px #43e97bcc; }
+    }
+    .badge-popular {
+      animation: glow 1.5s infinite alternate;
+    }
+    .most-popular {
+      z-index: 2;
+    }
+  </style>
+  <script>
+    // Billing Toggle Functionality
+    const toggleMonthly = document.getElementById('toggle-monthly');
+    const toggleYearly = document.getElementById('toggle-yearly');
+    const prices = document.querySelectorAll('.price');
+    const periods = document.querySelectorAll('.price-period');
+    let isYearly = false;
+    function updatePrices() {
+      prices.forEach(p => {
+        p.textContent = isYearly ? p.getAttribute('data-year') : p.getAttribute('data-month');
+      });
+      periods.forEach(el => el.textContent = isYearly ? '/yr' : '/mo');
+    }
+    toggleMonthly.addEventListener('click', () => {
+      isYearly = false;
+      toggleMonthly.classList.add('active');
+      toggleYearly.classList.remove('active');
+      updatePrices();
+    });
+    toggleYearly.addEventListener('click', () => {
+      isYearly = true;
+      toggleYearly.classList.add('active');
+      toggleMonthly.classList.remove('active');
+      updatePrices();
+    });
+</script>
+</section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-white border-b-4 border-black">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center staggered-anim">
+                <h2 class="text-4xl font-bold mb-4" style="animation-delay: 0.1s;">Subscribe for newsletters</h2>
+                <p class="text-xl mb-8" style="animation-delay: 0.2s;">Subscribe Our Newsletter For Latest Updates</p>
+                <div class="flex flex-col sm:flex-row gap-4" style="animation-delay: 0.3s;">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 neo-input">
+                    <button class="neo-btn px-6 py-3 font-bold" style="background: #ff00de; color: white;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Page -->
+    <section id="faqs" class="py-16 bg-white border-b-4 border-black">
+        <div class="container mx-auto px-4 staggered-anim">
+            <div class="text-center mb-16" style="animation-delay: 0.1s;">
+                <h2 class="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl max-w-2xl mx-auto">Find answers to common questions about our platform</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="neo-card p-6" style="animation-delay: 0.2s;">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>How do I enroll in a course?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="mt-3 max-h-0 overflow-hidden transition-all duration-300">
+                        <p>Simply browse our courses, select one you're interested in, and click the "Enroll Now" button. You'll be guided through the payment process if the course isn't free.</p>
+                    </div>
+                </div>
+                
+                <div class="neo-card p-6" style="animation-delay: 0.3s;">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>Do you offer certificates?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="mt-3 hidden">
+                        <p>Yes! Most of our courses offer certificates upon completion. These certificates can be downloaded and shared on your LinkedIn profile.</p>
+                    </div>
+                </div>
+                
+                <div class="neo-card p-6" style="animation-delay: 0.4s;">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>What payment methods do you accept?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="mt-3 hidden">
+                        <p>We accept all major credit/debit cards, UPI payments, net banking, and popular digital wallets like Paytm and PhonePe.</p>
+                    </div>
+                </div>
+                
+                <div class="neo-card p-6" style="animation-delay: 0.5s;">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>Can I access courses on mobile?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="mt-3 hidden">
+                        <p>Absolutely! Our platform is fully responsive and works great on smartphones, tablets, and desktop computers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teacher Profile Modal -->
+<div id="teacher-modal-backdrop" class="fixed inset-0 z-50 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-none">
+  <div id="teacher-modal"
+    class="relative bg-white rounded-xl shadow-2xl max-w-lg w-full mx-2 sm:mx-4 p-6 sm:p-8 flex flex-col gap-4 transition-all duration-300 scale-95 opacity-0
+      max-h-[90vh] overflow-y-auto"
+    role="dialog" aria-modal="true" aria-labelledby="teacher-modal-name" tabindex="-1">
+    <!-- Close Button -->
+    <button id="teacher-modal-close"
+      class="absolute top-3 right-3 text-gray-500 hover:text-black text-2xl sm:text-xl bg-gray-100 rounded-full w-10 h-10 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      aria-label="Close modal">
+      &times;
+    </button>
+    <!-- Modal Content -->
+    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+      <img id="teacher-modal-img" src="" alt="Instructor" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-black object-cover flex-shrink-0">
+      <div class="flex-1 text-center sm:text-left">
+        <h3 id="teacher-modal-name" class="text-2xl font-bold mb-1"></h3>
+        <div id="teacher-modal-subject" class="text-indigo-600 font-semibold mb-2"></div>
+        <div id="teacher-modal-rating" class="flex justify-center sm:justify-start items-center mb-2 text-yellow-400 text-lg"></div>
+        <p id="teacher-modal-bio" class="text-gray-700 mb-3"></p>
+        <div id="teacher-modal-contact" class="text-sm text-gray-500"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Teacher data (should match your cards)
+const teachers = [
+  {
+    img: "https://randomuser.me/api/portraits/women/44.jpg",
+    name: "Dr. Priya Sharma",
+    subject: "Data Science Expert",
+    rating: 4.8,
+    ratingStars: 4.5,
+    bio: "10+ years experience at Google and Microsoft. Specializes in Machine Learning and AI.",
+    contact: "priya.sharma@example.com"
+  },
+  {
+    img: "https://randomuser.me/api/portraits/men/32.jpg",
+    name: "Rahul Verma",
+    subject: "Full Stack Developer",
+    rating: 5.0,
+    ratingStars: 5,
+    bio: "Former CTO at a unicorn startup. Teaches React, Node.js, and cloud architecture.",
+    contact: "rahul.verma@example.com"
+  },
+  {
+    img: "https://randomuser.me/api/portraits/women/68.jpg",
+    name: "Ananya Patel",
+    subject: "Digital Marketing",
+    rating: 5.0,
+    ratingStars: 5,
+    bio: "Helped grow 50+ brands online. Expert in SEO, social media, and growth hacking.",
+    contact: "ananya.patel@example.com"
+  }
+];
+
+// Modal elements
+const modalBackdrop = document.getElementById('teacher-modal-backdrop');
+const modal = document.getElementById('teacher-modal');
+const closeBtn = document.getElementById('teacher-modal-close');
+const imgEl = document.getElementById('teacher-modal-img');
+const nameEl = document.getElementById('teacher-modal-name');
+const subjectEl = document.getElementById('teacher-modal-subject');
+const ratingEl = document.getElementById('teacher-modal-rating');
+const bioEl = document.getElementById('teacher-modal-bio');
+const contactEl = document.getElementById('teacher-modal-contact');
+
+let lastFocusedElement = null;
+
+// Utility to render stars
+function renderStars(rating) {
+  let stars = '';
+  for (let i = 1; i <= 5; i++) {
+    if (rating >= i) stars += '<i class="fas fa-star"></i>';
+    else if (rating >= i - 0.5) stars += '<i class="fas fa-star-half-alt"></i>';
+    else stars += '<i class="far fa-star"></i>';
+  }
+  return stars;
+}
+
+// Open modal with teacher data
+function openTeacherModal(idx) {
+  const t = teachers[idx];
+  imgEl.src = t.img;
+  imgEl.alt = t.name;
+  nameEl.textContent = t.name;
+  subjectEl.textContent = t.subject;
+  ratingEl.innerHTML = renderStars(t.rating) + `<span class="text-black ml-2">${t.rating.toFixed(1)}</span>`;
+  bioEl.textContent = t.bio;
+  contactEl.innerHTML = `<strong>Contact:</strong> <a href="mailto:${t.contact}" class="text-indigo-600 underline">${t.contact}</a>`;
+
+  modalBackdrop.classList.remove('pointer-events-none', 'opacity-0');
+  setTimeout(() => {
+    modal.classList.remove('scale-95', 'opacity-0');
+    modal.classList.add('scale-100', 'opacity-100');
+  }, 10);
+
+  // Trap focus
+  lastFocusedElement = document.activeElement;
+  modal.setAttribute('tabindex', '0');
+  modal.focus();
+
+  // Prevent background scroll
+  document.body.style.overflow = 'hidden';
+}
+
+// Close modal
+function closeTeacherModal() {
+  modal.classList.remove('scale-100', 'opacity-100');
+  modal.classList.add('scale-95', 'opacity-0');
+  setTimeout(() => {
+    modalBackdrop.classList.add('pointer-events-none', 'opacity-0');
+    document.body.style.overflow = '';
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }, 200);
+}
+
+// Focus trap
+modal.addEventListener('keydown', function(e) {
+  if (e.key === 'Tab') {
+    const focusable = modal.querySelectorAll('a,button,input,textarea,[tabindex]:not([tabindex="-1"])');
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+  if (e.key === 'Escape') closeTeacherModal();
+});
+
+// Click outside to close
+modalBackdrop.addEventListener('mousedown', function(e) {
+  if (e.target === modalBackdrop) closeTeacherModal();
+});
+
+// Close button
+closeBtn.addEventListener('click', closeTeacherModal);
+
+// Attach open modal to each "View Profile" button in order
+document.querySelectorAll('.responsive-card-grid .neo-btn').forEach((btn, idx) => {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    openTeacherModal(idx);
+  });
+});
+
+// Accessibility: close on Escape
+window.addEventListener('keydown', function(e) {
+  if (!modalBackdrop.classList.contains('opacity-0') && e.key === 'Escape') {
+    closeTeacherModal();
+  }
+});
+</script>
+
+    <!-- Footer -->
+    <footer class="bg-gray-700 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="/assets/logo.png" alt="Har Ghar Pathshala Logo"  class="h-12 w-48 object-cover ">
+                    <p class="text-gray-400">Education & Online Course With Community</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Courses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Instructors</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 Har Ghar Pathshala. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('button.md\\:hidden');
+            const mobileMenu = document.getElementById('mobile-navbar');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            // Optional: Close menu when a link is clicked (for better UX)
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+            // Optional: Close menu on outside click
+            document.addEventListener('click', function(e) {
+                if (!mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+    <!-- Add this script just after your FAQ section (or at the end of the file before  -->
+<script>
+// FAQ Accordion Functionality
+document.querySelectorAll('.max-w-3xl .neo-card').forEach(card => {
+  const btn = card.querySelector('button');
+  const content = card.querySelector('div.mt-3');
+  btn.addEventListener('click', function () {
+    const isOpen = !content.classList.contains('max-h-0') && !content.classList.contains('hidden');
+    // Close all
+    document.querySelectorAll('.max-w-3xl .neo-card .mt-3').forEach(div => {
+      div.classList.add('max-h-0', 'overflow-hidden');
+      div.classList.remove('!max-h-96');
+      div.classList.add('hidden');
+    });
+    document.querySelectorAll('.max-w-3xl .neo-card i.fas').forEach(icon => {
+      icon.classList.remove('fa-minus');
+      icon.classList.add('fa-plus');
+    });
+    // Open this one if it was closed
+    if (!isOpen) {
+      content.classList.remove('max-h-0', 'overflow-hidden', 'hidden');
+      content.classList.add('!max-h-96');
+      btn.querySelector('i.fas').classList.remove('fa-plus');
+      btn.querySelector('i.fas').classList.add('fa-minus');
+    }
+  });
+});
+</script>
+<script>
+// Smooth scroll for nav links (desktop & mobile)
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href').replace('#', '');
+        const section = document.getElementById(targetId);
+        if (section) {
+            e.preventDefault();
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Close mobile nav if open
+            const mobileMenu = document.getElementById('mobile-navbar');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+    });
+});
+</script>
+</body>
+</html>

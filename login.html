@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Har Ghar Pathshala</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, #ff00de 0%, #6a82fb 100%);
+      
+      position: relative;
+    }
+    /* Animated fluid glass background */
+    .liquid-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .liquid-bg span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      animation: move 12s infinite alternate cubic-bezier(.4,0,.2,1);
+      mix-blend-mode: lighten;
+    }
+    .liquid-bg .one { width: 400px; height: 400px; background: #ff00de; left: 5%; top: 10%; animation-delay: 0s;}
+    .liquid-bg .two { width: 350px; height: 350px; background: #6a82fb; right: 10%; top: 20%; animation-delay: 2s;}
+    .liquid-bg .three { width: 300px; height: 300px; background: #fff; left: 40%; bottom: 5%; opacity: 0.2; animation-delay: 4s;}
+    @keyframes move {
+      0% { transform: translateY(0) scale(1);}
+      100% { transform: translateY(-40px) scale(1.1);}
+    }
+    /* Glassmorphism + Neu-Brutalism Card */
+    .glass-card {
+      background: rgba(255,255,255,0.55);
+      border: 3px solid #000;
+      box-shadow: 12px 12px 0 #000, 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+      backdrop-filter: blur(18px) saturate(1.2);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      max-width: 370px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      transition: box-shadow 0.2s;
+    }
+    .glass-card:focus-within, .glass-card:hover {
+      box-shadow: 6px 6px 0 #000, 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+      border-color: #ff00de;
+    }
+     .neo-btn {
+            background: white;
+            border: 3px solid black;
+            box-shadow: 8px 8px 0 black;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .neo-btn:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0 black;
+        }
+    .neu-input {
+      border: 2.5px solid #000;
+      border-radius: 1rem;
+      background: rgba(255,255,255,0.7);
+      box-shadow: 4px 4px 0 #000;
+      padding: 0.9rem 1.1rem;
+      font-size: 1rem;
+      outline: none;
+      transition: box-shadow 0.18s, border-color 0.18s;
+    }
+    .neu-input:focus {
+      border-color: #ff00de;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .neu-btn {
+      background: linear-gradient(90deg, #ff00de 0%, #6a82fb 100%);
+      color: #fff;
+      font-weight: bold;
+      border: 2.5px solid #000;
+      border-radius: 1rem;
+      box-shadow: 4px 4px 0 #000;
+      padding: 0.9rem 1.1rem;
+      font-size: 1.1rem;
+      transition: box-shadow 0.18s, transform 0.18s;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .neu-btn:hover, .neu-btn:focus {
+      box-shadow: 2px 2px 0 #000;
+      transform: translate(2px,2px);
+      outline: none;
+    }
+    .social-btn {
+      border: 2px solid #000;
+      border-radius: 0.8rem;
+      background: rgba(255,255,255,0.7);
+      box-shadow: 2px 2px 0 #000;
+      padding: 0.7rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: box-shadow 0.18s, border-color 0.18s;
+      width: 100%;
+    }
+    .social-btn:hover, .social-btn:focus {
+      border-color: #ff00de;
+      box-shadow: 1px 1px 0 #000;
+      outline: none;
+    }
+    .remember-toggle {
+      accent-color: #ff00de;
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-right: 0.5rem;
+    }
+    @media (max-width: 480px) {
+      .glass-card { padding: 1.5rem 0.7rem; border-radius: 1.2rem;}
+      .neu-btn, .neu-input, .social-btn { font-size: 1rem; border-radius: 0.7rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="liquid-bg" aria-hidden="true">
+    <span class="one"></span>
+    <span class="two"></span>
+    <span class="three"></span>
+  </div>
+  <!-- Header/Navbar -->
+    <header class="sticky top-0 z-50 bg-white border-b-4 border-black">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- <img src="https://padhobharat.com/_next/static/media/Logo.761846ac.png" alt="PadhoBharat Logo" class="h-12"> -->
+                  <a href="index.html"><img src="/assets/logo.png"  alt="Har Ghar Pathshala Logo"  class="h-12 w-48 object-cover mx-auto"></a>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html#home" id="nav-home" class="font-bold text-black px-3 py-1 neo-btn">Home</a>
+                <a href="index.html#courses" id="nav-courses" class="font-bold text-black px-3 py-1 neo-btn">Courses</a>
+                <a href="index.html#whatwedo" id="nav-whatwedo" class="font-bold text-black px-3 py-1 neo-btn">What We Do</a>
+                <a href="index.html#testimonials" id="nav-testimonials" class="font-bold text-black px-3 py-1 neo-btn">Testimonials</a>
+                <a href="index.html#faqs" id="nav-faqs" class="font-bold text-black px-3 py-1 neo-btn">FAQs</a>
+                <a href="index.html#about" id="nav-about" class="font-bold text-black px-3 py-1 neo-btn">About</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="login.html" class="hidden md:block font-bold text-black px-3 py-1 neo-btn" id="nav-login">Login</a>
+                <a href="signup.html" class="font-bold text-white px-4 py-2 neo-btn" style="background: #ff00de;" id="nav-signup">Sign Up</a>
+                <button class="md:hidden text-black neo-btn px-3 py-1">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Navbar -->
+        <nav class="md:hidden fixed top-20 left-0 w-full bg-white border-t-2 border-black shadow-lg flex-col space-y-2 px-6 py-6 z-50 hidden transition-all duration-300" id="mobile-navbar">
+            <a href="index.html#home" id="mnav-home" class="block font-bold text-black px-3 py-2 neo-btn mb-1">Home</a>
+            <a href="index.html#courses" id="mnav-courses" class="block font-bold text-black px-3 py-2 neo-btn mb-1">Courses</a>
+            <a href="index.html#whatwedo" id="mnav-whatwedo" class="block font-bold text-black px-3 py-2 neo-btn mb-1">What We Do</a>
+            <a href="index.html#testimonials" id="mnav-testimonials" class="block font-bold text-black px-3 py-2 neo-btn mb-1">Testimonials</a>
+            <a href="index.html#faqs" id="mnav-faqs" class="block font-bold text-black px-3 py-2 neo-btn mb-1">FAQs</a>
+            <a href="index.html#about" id="mnav-about" class="block font-bold text-black px-3 py-2 neo-btn mb-1">About</a>
+            <a href="login.html" id="mnav-login" class="block font-bold text-black px-3 py-2 neo-btn mb-1">Login</a>
+            <a href="signup.html" id="mnav-signup" class="block font-bold text-white px-3 py-2 neo-btn" style="background: #ff00de;">Sign Up</a>
+        </nav>
+    </header>
+  <main class="min-h-screen flex items-center justify-center relative z-10 pt-4 pb-10">
+    <form class="glass-card" autocomplete="on">
+      <div class="mb-6 text-center">
+        <img src="/assets/logo.png" alt="Har Ghar Pathshala Logo" class="mx-auto mb-2 w-32 h-12 object-contain">
+        <h1 class="text-2xl font-extrabold text-gray-900 mb-1 tracking-tight">Login to your account</h1>
+        <p class="text-sm text-gray-700">Welcome back to Har Ghar Pathshala</p>
+      </div>
+      <div class="mb-4">
+        <label for="email" class="block font-semibold mb-1 text-gray-800">Email or Phone</label>
+        <input id="email" name="email" type="text" required class="neu-input w-full" placeholder="Enter your email or phone">
+      </div>
+      <div class="mb-2">
+        <label for="password" class="block font-semibold mb-1 text-gray-800">Password</label>
+        <input id="password" name="password" type="password" required class="neu-input w-full" placeholder="Enter your password">
+      </div>
+      <div class="flex items-center justify-between mb-4">
+        <label class="flex items-center text-sm font-medium text-gray-700 select-none">
+          <input type="checkbox" class="remember-toggle" name="remember">
+          Remember Me
+        </label>
+        <a href="#" class="text-sm text-indigo-600 hover:underline font-semibold">Forgot Password?</a>
+      </div>
+      <button type="submit" class="neu-btn">Login</button>
+      <div class="my-4 flex items-center gap-2">
+        <hr class="flex-1 border-gray-300">
+        <span class="text-gray-500 text-xs font-semibold">or login with</span>
+        <hr class="flex-1 border-gray-300">
+      </div>
+      <div class="flex gap-3 mb-2">
+        <button type="button" class="social-btn" aria-label="Login with Google">
+          <i class="fab fa-google text-red-500 text-lg"></i> Google
+        </button>
+        <button type="button" class="social-btn" aria-label="Login with Facebook">
+          <i class="fab fa-facebook-f text-blue-600 text-lg"></i> Facebook
+        </button>
+      </div>
+        <div class="text-center">
+            <span class="text-sm text-gray-700">Don't have an account?</span>
+            <a href="signup.html" class="text-indigo-600 font-bold hover:underline ml-1">Sign Up</a>
+        </div>
+    </form>
+  </main>
+      <!-- Footer -->
+    <footer class="bg-gray-700 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="/assets/logo.png" alt="Har Ghar Pathshala Logo"  class="h-12 w-48 object-cover ">
+                    <p class="text-gray-400">Education & Online Course With Community</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Courses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Instructors</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 Har Ghar Pathshala. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
